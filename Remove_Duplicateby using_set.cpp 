@@ -1,0 +1,39 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int arr[1000]; // Global array to avoid dynamic allocation issues
+
+void remove(set<int>& st, int n) {
+    for (int i = 0; i < n; i++) {
+        st.insert(arr[i]); // Insert elements into set
+    }
+
+    int index = 0;
+    for (auto it : st) {
+        arr[index] = it; // Overwrite array with unique sorted values
+        index++;
+    }
+
+    // Optional: print the cleaned array
+    cout << "Array after removing duplicates:\n";
+    for (int i = 0; i < index; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    int n;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter the input:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    set<int> st;
+    remove(st, n);
+
+    return 0;
+}
